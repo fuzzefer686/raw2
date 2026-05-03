@@ -94,7 +94,7 @@ sim.z_max = 45;
 
 % Gioi han moi step bay
 sim.dxMax = 75;
-sim.dzMax = 10;
+sim.dzMax = 30;
 
 sim.noUsers = noUsers;
 sim.noBS = noBS;
