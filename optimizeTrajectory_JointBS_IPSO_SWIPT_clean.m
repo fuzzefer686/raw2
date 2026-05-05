@@ -87,25 +87,14 @@ function best = optimizeTrajectory_JointBS_IPSO_SWIPT_clean(sim, opts)
 
     %% IPSO loop
     for iter = 1:maxIter
-        
         w_current = w_max - (w_max - w_min) * sqrt(iter / maxIter);
-
         for i = 1:numParticles
-
             r1 = rand(1, D);
             r2 = rand(1, D);
 
             particlesVel(i, :) = w_current * particlesVel(i, :) + c1 * r1 .* (pbestPos(i, :) - particlesPos(i, :)) + c2 * r2 .* (gbestPos - particlesPos(i, :));
 
             particlesPos(i, :) = particlesPos(i, :) + particlesVel(i, :);
-            
-            % ĐỘT BIẾN GAUSSIAN (Mutation)
-            mutMask = rand(1, D) < mutRate; 
-            if any(mutMask)
-                % Chỉ áp dụng nhiễu Gaussian lên các gene thỏa mãn
-                sigma = 0.05 * abs(particlesPos(i, mutMask)) + 1e-3; 
-                particlesPos(i, mutMask) = particlesPos(i, mutMask) + randn(1, sum(mutMask)) .* sigma;
-            end
 
             particlesPos(i, :) = repairFullParticle(particlesPos(i, :), sim, pMin, pMax);
 
@@ -123,11 +112,37 @@ function best = optimizeTrajectory_JointBS_IPSO_SWIPT_clean(sim, opts)
             end
         end
 
+        % Đột biến trên 1 hạt X_k bất kỳ sau khi xong vòng lặp cập nhật      
+        % Chọn ngẫu nhiên 1 hạt k trong bầy
+        k = randi(numParticles);
+        
+        % Đột biến gene-wise trên hạt k
+        mutMask = rand(1, D) < mutRate; 
+        if any(mutMask)
+            sigma = 0.05 * abs(particlesPos(k, mutMask)) + 1e-3; 
+            particlesPos(k, mutMask) = particlesPos(k, mutMask) + randn(1, sum(mutMask)) .* sigma;
+            
+            % repair hạt k sau đột biến
+            particlesPos(k, :) = repairFullParticle(particlesPos(k, :), sim, pMin, pMax);
+
+            [fit_k, res_k] = evaluateTrajectory_JointBS_SWIPT_clean(particlesPos(k, :), sim);
+            
+            if fit_k > pbestVal(k)
+                pbestVal(k) = fit_k;
+                pbestPos(k, :) = particlesPos(k, :);
+            end
+
+            if fit_k > gbestVal
+                gbestVal = fit_k;
+                gbestPos = particlesPos(k, :);
+                gbestRes = res_k;
+            end
+        end
+
         bestHistory(iter + 1) = gbestVal;
 
         if mod(iter, 10) == 0 || iter == 1 || iter == maxIter
-            fprintf('Full Joint+BS IPSO iter %3d/%3d | best fitness = %.4e bps\n', ...
-                iter, maxIter, gbestVal);
+            fprintf('Full Joint+BS IPSO iter %3d/%3d | best fitness = %.4e bps\n', iter, maxIter, gbestVal);
         end
     end
 
