@@ -160,7 +160,7 @@ alphaOrd_Joint = trajJoint.alphaOrdTrace;
 optsFull = struct();
 
 optsFull.numParticles = 180;
-optsFull.maxIter = 700;
+optsFull.maxIter = 1500;
 
 optsFull.w = 0.7;
 optsFull.c1 = 1.5;
@@ -176,7 +176,7 @@ trajFull = optimizeTrajectory_JointBS_PSO_SWIPT_clean(sim, optsFull);
 %% FULL JOINT+BS IPSO OPTIMIZATION 
 optsIPSO = struct();
 optsIPSO.numParticles = 180;
-optsIPSO.maxIter = 700;
+optsIPSO.maxIter = 1500;
 
 % Các tham số IPSO
 optsIPSO.w_max = 0.9;
@@ -246,11 +246,11 @@ disp(bsMoveFull);
 colorBaseline = [0.0000 0.4470 0.7410];   % Xanh biển
 colorJoint    = [0.8500 0.3250 0.0980];   % Cam
 colorFull     = [0.4660 0.6740 0.1880];   % Xanh lá (PSO thường)
-colorIPSO     = [0.6350 0.0780 0.1840];   % Đỏ mận (IPSO mới)
+colorIPSO     = [0.6350 0.0780 0.1840];   % Đỏ mận (IPSO)
 
 stepAxis = 1:numSteps;
 
-%% FIGURE 1: Trajectory comparison (Vẫn giữ Baseline)
+%% FIGURE 1: Trajectory comparison
 figure(1); clf; hold on;
 
 % Users
@@ -298,7 +298,7 @@ legend([hUser, hInitBS, hOptBS_PSO, hOptBS_IPSO, hStart, hEnd, hBaseline, hJoint
 
 xlim([0 enWidth]); ylim([0 enLength]); zlim([0 enHeight]); view(3);
 
-%% FIGURE 2: MinRate comparison (Đã BỎ Baseline)
+%% FIGURE 2: MinRate comparison 
 figure(2); clf; hold on;
 
 plot(stepAxis, trajJoint.stepMin, '-s', 'Color', colorJoint, 'LineWidth', 1.5, 'MarkerSize', 5);

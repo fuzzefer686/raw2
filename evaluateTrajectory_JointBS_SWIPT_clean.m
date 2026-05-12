@@ -151,8 +151,7 @@ function [fitness, result] = evaluateTrajectory_JointBS_SWIPT_clean(vars, sim)
 
             K_Us = sim.A1 * exp(sim.A2 * angleUs * (pi/180));
 
-            g_Us = sqrt(K_Us/(1+K_Us)) * sim.gLoS + ...
-                   sqrt(1/(1+K_Us)) * sim.gNLoSUsers(m);
+            g_Us = sqrt(K_Us/(1+K_Us)) * sim.gLoS + sqrt(1/(1+K_Us)) * sim.gNLoSUsers(m);
 
             h_UAV_Users(m) = sqrt(powLoSUs) * g_Us;
 
