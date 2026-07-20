@@ -13,8 +13,19 @@ function best = optimizeTrajectory_JointBS_IPSO_SWIPT_clean(sim, opts)
     % lay w_max, w_min va ty le dot bien
     w_max        = getOptField(opts, 'w_max', 0.9);
     w_min        = getOptField(opts, 'w_min', 0.4);
-    mutRate      = getOptField(opts, 'mutRate', 0.1); % Xác suất đột biến 10%
+    % Adaptive mutation setting
+    mutRateLow = getOptField(opts, 'mutRateLow', 0.02);
+    mutParticleRateLow = getOptField(opts, 'mutParticleRateLow', 0.05);
     
+    mutRateHigh = getOptField(opts, 'mutRateHigh', 0.08);
+    mutParticleRateHigh = getOptField(opts, 'mutParticleRateHigh', 0.20);
+    
+    stallIter = getOptField(opts, 'stallIter', 100);
+    eliteRate = getOptField(opts, 'eliteRate', 0.05);
+    
+    sigmaScaleLow = getOptField(opts, 'sigmaScaleLow', 0.03);
+    sigmaScaleHigh = getOptField(opts, 'sigmaScaleHigh', 0.05);
+
     c1           = getOptField(opts, 'c1', 1.5);
     c2           = getOptField(opts, 'c2', 1.5);
 
@@ -84,7 +95,8 @@ function best = optimizeTrajectory_JointBS_IPSO_SWIPT_clean(sim, opts)
     end
 
     bestHistory(1) = gbestVal;
-
+    lastImproveIter = 0;
+    
     %% IPSO loop
     for iter = 1:maxIter
         w_current = w_max - (w_max - w_min) * sqrt(iter / maxIter);
@@ -109,36 +121,83 @@ function best = optimizeTrajectory_JointBS_IPSO_SWIPT_clean(sim, opts)
                 gbestVal = fit_i;
                 gbestPos = particlesPos(i, :);
                 gbestRes = res_i;
+                lastImproveIter = iter;
             end
         end
 
-        % Đột biến trên 1 hạt X_k bất kỳ sau khi xong vòng lặp cập nhật      
-        % Chọn ngẫu nhiên 1 hạt k trong bầy
-        k = randi(numParticles);
+        %% Adaptive safe mutation based on stagnation
+
+        % So vong lap da troi qua ke tu lan cuoi gbest duoc cai thien
+        stallCount = iter - lastImproveIter;
         
-        % Đột biến gene-wise trên hạt k
-        mutMask = rand(1, D) < mutRate; 
-        if any(mutMask)
-            sigma = 0.05 * abs(particlesPos(k, mutMask)) + 1e-3; 
-            particlesPos(k, mutMask) = particlesPos(k, mutMask) + randn(1, sum(mutMask)) .* sigma;
-            
-            % repair hạt k sau đột biến
-            particlesPos(k, :) = repairFullParticle(particlesPos(k, :), sim, pMin, pMax);
-
-            [fit_k, res_k] = evaluateTrajectory_JointBS_SWIPT_clean(particlesPos(k, :), sim);
-            
-            if fit_k > pbestVal(k)
-                pbestVal(k) = fit_k;
-                pbestPos(k, :) = particlesPos(k, :);
-            end
-
-            if fit_k > gbestVal
-                gbestVal = fit_k;
-                gbestPos = particlesPos(k, :);
-                gbestRes = res_k;
+        if stallCount >= stallIter
+            curMutRate = mutRateHigh;
+            curMutParticleRate = mutParticleRateHigh;
+            curSigmaScale = sigmaScaleHigh;
+        else
+            curMutRate = mutRateLow;
+            curMutParticleRate = mutParticleRateLow;
+            curSigmaScale = sigmaScaleLow;
+        end
+        
+        % Khong mutation nhom elite tot nhat
+        numElite = max(1, round(eliteRate * numParticles));
+        
+        % So hat duoc thu mutation trong iteration nay
+        numMutParticles = max(1, round(curMutParticleRate * numParticles));
+        
+        % Sap xep theo pbest tu te nhat den tot nhat
+        [~, sortIdx] = sort(pbestVal, 'ascend');
+        
+        % Chi mutation nhom yeu hon, khong dong vao top elite
+        weakPool = sortIdx(1 : max(1, numParticles - numElite));
+        
+        numMutParticles = min(numMutParticles, numel(weakPool));
+        mutParticleIdx = weakPool(randperm(numel(weakPool), numMutParticles));
+        
+        for kk = 1:numMutParticles
+            k = mutParticleIdx(kk);
+        
+            oldPos = particlesPos(k, :);
+        
+            % Tao trial rieng, khong pha truc tiep hat hien tai
+            trialPos = oldPos;
+        
+            mutMask = rand(1, D) < curMutRate;
+        
+            if any(mutMask)
+                sigma = curSigmaScale * abs(trialPos(mutMask)) + 1e-3;
+        
+                trialPos(mutMask) = trialPos(mutMask) + randn(1, sum(mutMask)) .* sigma;
+        
+                % Repair trial sau mutation
+                trialPos = repairFullParticle(trialPos, sim, pMin, pMax);
+        
+                % Evaluate trial
+                [fitTrial, resTrial] = evaluateTrajectory_JointBS_SWIPT_clean(trialPos, sim);
+        
+                % Safe accept:
+                % Chi nhan mutation neu trial tot hon pbest cua hat do
+                if fitTrial > pbestVal(k)
+                    particlesPos(k, :) = trialPos;
+                    pbestVal(k) = fitTrial;
+                    pbestPos(k, :) = trialPos;
+        
+                    % Reset velocity nhe de hat khong bi keo nguoc qua manh
+                    particlesVel(k, :) = zeros(1, D);
+        
+                    if fitTrial > gbestVal
+                        gbestVal = fitTrial;
+                        gbestPos = trialPos;
+                        gbestRes = resTrial;
+                        lastImproveIter = iter;
+                    end
+                else
+                    % Neu mutation khong tot hon, giu nguyen hat cu
+                    particlesPos(k, :) = oldPos;
+                end
             end
         end
-
         bestHistory(iter + 1) = gbestVal;
 
         if mod(iter, 10) == 0 || iter == 1 || iter == maxIter
@@ -161,6 +220,14 @@ function best = optimizeTrajectory_JointBS_IPSO_SWIPT_clean(sim, opts)
     best.w_min = w_min;
     best.c1 = c1;
     best.c2 = c2;
+    best.mutRateLow = mutRateLow;
+    best.mutParticleRateLow = mutParticleRateLow;
+    best.mutRateHigh = mutRateHigh;
+    best.mutParticleRateHigh = mutParticleRateHigh;
+    best.stallIter = stallIter;
+    best.eliteRate = eliteRate;
+    best.sigmaScaleLow = sigmaScaleLow;
+    best.sigmaScaleHigh = sigmaScaleHigh;
 end
 
 function particle = repairFullParticle(particle, sim, pMin, pMax)

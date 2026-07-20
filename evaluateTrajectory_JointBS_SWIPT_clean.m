@@ -209,7 +209,6 @@ function [fitness, result] = evaluateTrajectory_JointBS_SWIPT_clean(vars, sim)
 
     minFit = min(stepMinFit);
     meanFit = mean(stepMinFit);
-
     if isfield(sim, 'lambdaMean')
         lambdaMean = sim.lambdaMean;
     else
@@ -221,12 +220,25 @@ function [fitness, result] = evaluateTrajectory_JointBS_SWIPT_clean(vars, sim)
     else
         lambdaSmooth = 0;
     end
-
+    %% Fairness penalty using Jain index
+    rateFit = achRate(fitIdx, :);
+    
+    jainStep = (sum(rateFit, 2).^2) ./ (noUsers * sum(rateFit.^2, 2) + eps);
+    
+    jainMean = mean(jainStep);
+    
+    if isfield(sim, 'lambdaFair')
+        lambdaFair = sim.lambdaFair;
+    else
+        lambdaFair = 0;
+    end
+    
+    fairPenalty = lambdaFair * meanFit * mean(1 - jainStep);
     roughX = sum(abs(diff(xTraj, 2))) / (sim.x_max - sim.x_min + eps);
     roughZ = sum(abs(diff(zTraj, 2))) / (sim.z_max - sim.z_min + eps);
     roughNorm = roughX + roughZ;
 
-    fitness = minFit + lambdaMean * meanFit - lambdaSmooth * roughNorm - penalty;
+    fitness = minFit + lambdaMean * meanFit - lambdaSmooth * roughNorm - fairPenalty - penalty;
 
     %% Dong goi result
     result = struct();
@@ -271,6 +283,7 @@ function [fitness, result] = evaluateTrajectory_JointBS_SWIPT_clean(vars, sim)
 
     result.lambdaMean = lambdaMean;
     result.lambdaSmooth = lambdaSmooth;
+
 
     result.jointAlphaRepair = jointAlphaRepair;
 end

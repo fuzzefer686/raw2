@@ -121,8 +121,9 @@ sim.neta = neta;
 sim.Tslot = Tslot;
 
 sim.bigPenalty = 1e12;
-sim.lambdaMean = 0.05;
+sim.lambdaMean = 0.5;
 sim.lambdaSmooth = 0;
+sim.lambdaFair = 0.2;
 sim.pMin = 1e-3;
 sim.pMax = 1.0;
 sim.jointAlphaRepair = 'noma';
