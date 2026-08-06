@@ -19,10 +19,9 @@ function best = optimizeTrajectory_JointPSO_SWIPT_clean_V9(sim, opts)
     nInternal = T - 2;
     noUsers = sim.noUsers;
 
-    D_tau = T;
     D_pos = 2 * nInternal;
     D_pow = T * noUsers;
-    D = D_pos + D_pow + D_tau;
+    D = D_pos + D_pow;
 
     %% Bien power
     pMin = getSimField(sim, 'pMin', 1e-3);
@@ -52,13 +51,12 @@ function best = optimizeTrajectory_JointPSO_SWIPT_clean_V9(sim, opts)
         zBase(2:end-1), ...
         reshape(alphaBase.', 1, []) ...
     ];
-    tauBase = 0.5 * ones(1, T);
 
     %% Khoi tao bay dan
     for i = 1:numParticles
 
         if i == 1
-            particlesPos(i, :) = [baseParticle,tauBase];
+            particlesPos(i, :) = baseParticle;
         else
             % random traj
             particlesPos(i, 1:nInternal) = sim.x_min + rand(1, nInternal) * (sim.x_max - sim.x_min);
@@ -66,11 +64,6 @@ function best = optimizeTrajectory_JointPSO_SWIPT_clean_V9(sim, opts)
 
             % random power
             particlesPos(i, 2*nInternal + 1:2*nInternal + D_pow) = pMin + rand(1, D_pow) * (pMax - pMin);
-
-            % random tau (D_tau)
-
-            particlesPos(i, 2*nInternal + D_pow + 1:end) = sim.tauMin + rand(1,D_tau) *(sim.tauMax-sim.tauMin);
-            
         end
 
         particlesVel(i, :) = zeros(1, D);
@@ -148,14 +141,14 @@ function particle = repairJointParticle(particle, sim, pMin, pMax)
     T = sim.numSteps;
     nInternal = T - 2;
     noUsers = sim.noUsers;
-    D_tau = T;
+    D_pow = T * noUsers;
 
     %% 1. Repair position block
     posBlock = particle(1:2*nInternal);
     posBlock = repairPositionBlock(posBlock, sim);
 
     %% 2. Repair raw power block
-    rawP = real(particle(2*nInternal+1:end-D_tau));
+    rawP = real(particle(2*nInternal+1:2*nInternal+D_pow));
 
     rawP = min(max(rawP, pMin), pMax);
 
@@ -171,12 +164,7 @@ function particle = repairJointParticle(particle, sim, pMin, pMax)
 
     rawP = rawP ./ rowSum;
 
-    %3. repair tau
-
-    tauBlock = real(particle(end-D_tau+1:end));
-    tauBlock = min(max(tauBlock,sim.tauMin),sim.tauMax);
-
-    particle = [posBlock, reshape(rawP.', 1, []), tauBlock];
+    particle = [posBlock, reshape(rawP.', 1, [])];
 end
 
 

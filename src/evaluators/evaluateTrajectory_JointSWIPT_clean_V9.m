@@ -15,22 +15,21 @@ function [fitness, result] = evaluateTrajectory_JointSWIPT_clean_V9(vars, sim)
 
     D_pos = 2*nInternal;
     D_pow = T*noUsers;
-    D_tau = T;
 
-    expectedDim = D_pos + D_pow + D_tau;
+    expectedDim = D_pos + D_pow;
 
     if numel(vars) ~= expectedDim
         error('evaluateTrajectory_JointSWIPT_clean_V9: vars sai kich thuoc.');
     end
 
-    %% Decode trajectory, raw power va tau
+    %% Decode trajectory va raw power
     xInternal = real(vars(1:nInternal));
     zInternal = real(vars(nInternal+1:2*nInternal));
 
     rawP_vec = real(vars(D_pos+1 : D_pos+D_pow));
     rawP = reshape(rawP_vec, noUsers, T).';   % [T x noUsers]
 
-    tauAllSteps = real(vars(end-T+1:end));
+    tauAllSteps = zeros(1, T);
 
     xTraj = [sim.xStart, xInternal, sim.xEnd];
     yTraj = sim.stepsVec(:).';
@@ -149,8 +148,10 @@ function [fitness, result] = evaluateTrajectory_JointSWIPT_clean_V9(vars, sim)
             alpha_user = raw_alpha;
         end
 
-        %% Tinh achievable rate Joint
-        [rate_t, alpha_ord, idxWeak2Strong, pt_t] = findAchievableRate_SWIPT_Joint_V9(h_UAV_Users, h_UAV_BS, alpha_user, tau_t, sim.cr);
+        %% Tinh achievable rate Joint dung Golden Section Search cho tau
+        [bestTau_t, ~, rate_t, alpha_ord, idxWeak2Strong, pt_t] = optimizeTau_GoldenSearch_V9(h_UAV_Users, h_UAV_BS, alpha_user, sim.cr, sim.tauMin, sim.tauMax);
+
+        tauAllSteps(t) = bestTau_t;
 
         achRate(t, :) = rate_t;
         alphaTrace(t, :) = alpha_user;

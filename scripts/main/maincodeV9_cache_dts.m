@@ -1,11 +1,15 @@
 clc;
-clear variables;
 close all;
 
 %% Khoi tao moi truong
 % Set useFixedSeed = true de lap lai y nguyen mot moi truong/random stream.
-useFixedSeed = true;
-mainSeed = 150459284;
+if ~exist('useFixedSeed', 'var')
+    useFixedSeed = true;
+end
+if ~exist('mainSeed', 'var')
+    mainSeed = 2026;
+end
+
 if useFixedSeed
     rng(mainSeed, 'twister');
 else
@@ -163,7 +167,7 @@ particleBase = [xBase(2:end-1), zBase(2:end-1)];
 %% Joint PSO-SWIPT toan quy dao
 optsJoint = struct();
 
-optsJoint.numParticles = 80;
+optsJoint.numParticles = 120;
 optsJoint.maxIter = 1000;
 
 optsJoint.w = 0.7;
@@ -193,7 +197,7 @@ if runJointBS
     optsFull = struct();
 
     optsFull.numParticles = 400;
-    optsFull.maxIter = 900;
+    optsFull.maxIter = 1000;
 
     optsFull.w = 0.7;
     optsFull.c1 = 1.5;
@@ -216,17 +220,17 @@ end
 if runIPSO
     optsIPSO = struct();
     optsIPSO.numParticles = 400;
-    optsIPSO.maxIter = 3000;
+    optsIPSO.maxIter = 1000;
 
     % Các tham số IPSO
     optsIPSO.w_max = 0.9;
     optsIPSO.w_min = 0.4;
     % Adaptive mutation
-    optsIPSO.mutRateLow = 0.05;
-    optsIPSO.mutParticleRateLow = 0.8;
+    optsIPSO.mutRateLow = 0.02;
+    optsIPSO.mutParticleRateLow = 0.05;
 
-    optsIPSO.mutRateHigh = 0.1;
-    optsIPSO.mutParticleRateHigh = 0.25;
+    optsIPSO.mutRateHigh = 0.08;
+    optsIPSO.mutParticleRateHigh = 0.20;
 
     optsIPSO.stallIter = 100;
     optsIPSO.eliteRate = 0.05;
@@ -256,6 +260,7 @@ fprintf('Baseline fitness          = %.12e\n', fitBase);
 fprintf('Baseline global minRate   = %.12e\n', min(resBase.stepMin));
 fprintf('Baseline mean minRate     = %.12e\n', mean(resBase.stepMin));
 fprintf('Baseline mean pt          = %.4e W, %.4f dBm\n', mean(resBase.pt), 10*log10(mean(resBase.pt)/1e-3));
+fprintf('Baseline roughNorm        = %.4f\n', resBase.roughNorm);
 
 fprintf('\nJoint PSO-SWIPT without BS optimization (V9)\n');
 fprintf('Joint fitness             = %.12e\n', trajJoint.bestFitness);
@@ -266,6 +271,7 @@ fprintf('Joint mean pt             = %.4e W, %.4f dBm\n', mean(trajJoint.pt), 10
 if isfield(trajJoint, 'tau'), fprintf('Joint mean tau (DTS)      = %.4f (min: %.4f, max: %.4f)\n', mean(trajJoint.tau), min(trajJoint.tau), max(trajJoint.tau)); end
 fprintf('Joint penalty             = %.4e\n', trajJoint.penalty);
 fprintf('Joint feasible            = %d\n', trajJoint.isFeasible);
+fprintf('Joint roughNorm           = %.4f\n', trajJoint.roughNorm);
 
 if exist('trajFull', 'var')
     fprintf('\nFull Joint PSO-SWIPT with BS optimization (V9)\n');
@@ -289,6 +295,8 @@ if exist('trajIPSO', 'var')
     fprintf('IPSO mean pt              = %.4e W, %.4f dBm\n', mean(trajIPSO.pt), 10*log10(mean(trajIPSO.pt)/1e-3));
     if isfield(trajIPSO, 'tau'), fprintf('IPSO mean tau (DTS)       = %.4f (min: %.4f, max: %.4f)\n', mean(trajIPSO.tau), min(trajIPSO.tau), max(trajIPSO.tau)); end
     fprintf('IPSO penalty              = %.4e\n', trajIPSO.penalty);
+    fprintf('IPSO feasible             = %d\n', trajIPSO.isFeasible);
+    fprintf('IPSO roughNorm            = %.4f\n', trajIPSO.roughNorm);
 end
 
 if exist('trajFull', 'var')

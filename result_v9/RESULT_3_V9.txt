@@ -1,0 +1,399 @@
+
+================ SCENARIO INFO ================
+mainSeed = 2026 | noUsers = 5 | noBS = 3 | Cache Ratio cr = 0.35 | DTS Tau Range = [0.01, 0.99]
+xUser =    108   222   147   104   159
+
+yUser =    137    88   224   212   193
+
+
+GLOBAL JOINT PSO-SWIPT
+Joint PSO iter   1/1000 | best fitness = 1.3813e+04 bps
+Joint PSO iter  10/1000 | best fitness = 1.7920e+04 bps
+Joint PSO iter  20/1000 | best fitness = 2.0438e+04 bps
+Joint PSO iter  30/1000 | best fitness = 2.1835e+04 bps
+Joint PSO iter  40/1000 | best fitness = 2.2688e+04 bps
+Joint PSO iter  50/1000 | best fitness = 2.4749e+04 bps
+Joint PSO iter  60/1000 | best fitness = 2.9999e+04 bps
+Joint PSO iter  70/1000 | best fitness = 3.1849e+04 bps
+Joint PSO iter  80/1000 | best fitness = 3.3678e+04 bps
+Joint PSO iter  90/1000 | best fitness = 3.4722e+04 bps
+Joint PSO iter 100/1000 | best fitness = 3.6724e+04 bps
+Joint PSO iter 110/1000 | best fitness = 3.7656e+04 bps
+Joint PSO iter 120/1000 | best fitness = 3.8735e+04 bps
+Joint PSO iter 130/1000 | best fitness = 3.9207e+04 bps
+Joint PSO iter 140/1000 | best fitness = 4.0139e+04 bps
+Joint PSO iter 150/1000 | best fitness = 4.0470e+04 bps
+Joint PSO iter 160/1000 | best fitness = 4.0569e+04 bps
+Joint PSO iter 170/1000 | best fitness = 4.1193e+04 bps
+Joint PSO iter 180/1000 | best fitness = 4.1419e+04 bps
+Joint PSO iter 190/1000 | best fitness = 4.1639e+04 bps
+Joint PSO iter 200/1000 | best fitness = 4.2042e+04 bps
+Joint PSO iter 210/1000 | best fitness = 4.2277e+04 bps
+Joint PSO iter 220/1000 | best fitness = 4.2479e+04 bps
+Joint PSO iter 230/1000 | best fitness = 4.2646e+04 bps
+Joint PSO iter 240/1000 | best fitness = 4.2761e+04 bps
+Joint PSO iter 250/1000 | best fitness = 4.2905e+04 bps
+Joint PSO iter 260/1000 | best fitness = 4.3118e+04 bps
+Joint PSO iter 270/1000 | best fitness = 4.3213e+04 bps
+Joint PSO iter 280/1000 | best fitness = 4.3336e+04 bps
+Joint PSO iter 290/1000 | best fitness = 4.3446e+04 bps
+Joint PSO iter 300/1000 | best fitness = 4.3562e+04 bps
+Joint PSO iter 310/1000 | best fitness = 4.3734e+04 bps
+Joint PSO iter 320/1000 | best fitness = 4.4059e+04 bps
+Joint PSO iter 330/1000 | best fitness = 4.4148e+04 bps
+Joint PSO iter 340/1000 | best fitness = 4.4300e+04 bps
+Joint PSO iter 350/1000 | best fitness = 4.4482e+04 bps
+Joint PSO iter 360/1000 | best fitness = 4.4588e+04 bps
+Joint PSO iter 370/1000 | best fitness = 4.4702e+04 bps
+Joint PSO iter 380/1000 | best fitness = 4.4793e+04 bps
+Joint PSO iter 390/1000 | best fitness = 4.5309e+04 bps
+Joint PSO iter 400/1000 | best fitness = 4.5609e+04 bps
+Joint PSO iter 410/1000 | best fitness = 4.5766e+04 bps
+Joint PSO iter 420/1000 | best fitness = 4.5944e+04 bps
+Joint PSO iter 430/1000 | best fitness = 4.6139e+04 bps
+Joint PSO iter 440/1000 | best fitness = 4.6235e+04 bps
+Joint PSO iter 450/1000 | best fitness = 4.6270e+04 bps
+Joint PSO iter 460/1000 | best fitness = 4.6334e+04 bps
+Joint PSO iter 470/1000 | best fitness = 4.6423e+04 bps
+Joint PSO iter 480/1000 | best fitness = 4.6496e+04 bps
+Joint PSO iter 490/1000 | best fitness = 4.6542e+04 bps
+Joint PSO iter 500/1000 | best fitness = 4.6589e+04 bps
+Joint PSO iter 510/1000 | best fitness = 4.6633e+04 bps
+Joint PSO iter 520/1000 | best fitness = 4.6680e+04 bps
+Joint PSO iter 530/1000 | best fitness = 4.6702e+04 bps
+Joint PSO iter 540/1000 | best fitness = 4.6743e+04 bps
+Joint PSO iter 550/1000 | best fitness = 4.6766e+04 bps
+Joint PSO iter 560/1000 | best fitness = 4.6785e+04 bps
+Joint PSO iter 570/1000 | best fitness = 4.6805e+04 bps
+Joint PSO iter 580/1000 | best fitness = 4.6826e+04 bps
+Joint PSO iter 590/1000 | best fitness = 4.6863e+04 bps
+Joint PSO iter 600/1000 | best fitness = 4.6889e+04 bps
+Joint PSO iter 610/1000 | best fitness = 4.6917e+04 bps
+Joint PSO iter 620/1000 | best fitness = 4.7108e+04 bps
+Joint PSO iter 630/1000 | best fitness = 4.7181e+04 bps
+Joint PSO iter 640/1000 | best fitness = 4.7202e+04 bps
+Joint PSO iter 650/1000 | best fitness = 4.7217e+04 bps
+Joint PSO iter 660/1000 | best fitness = 4.7234e+04 bps
+Joint PSO iter 670/1000 | best fitness = 4.7240e+04 bps
+Joint PSO iter 680/1000 | best fitness = 4.7248e+04 bps
+Joint PSO iter 690/1000 | best fitness = 4.7260e+04 bps
+Joint PSO iter 700/1000 | best fitness = 4.7272e+04 bps
+Joint PSO iter 710/1000 | best fitness = 4.7286e+04 bps
+Joint PSO iter 720/1000 | best fitness = 4.7294e+04 bps
+Joint PSO iter 730/1000 | best fitness = 4.7301e+04 bps
+Joint PSO iter 740/1000 | best fitness = 4.7305e+04 bps
+Joint PSO iter 750/1000 | best fitness = 4.7309e+04 bps
+Joint PSO iter 760/1000 | best fitness = 4.7314e+04 bps
+Joint PSO iter 770/1000 | best fitness = 4.7318e+04 bps
+Joint PSO iter 780/1000 | best fitness = 4.7322e+04 bps
+Joint PSO iter 790/1000 | best fitness = 4.7324e+04 bps
+Joint PSO iter 800/1000 | best fitness = 4.7326e+04 bps
+Joint PSO iter 810/1000 | best fitness = 4.7332e+04 bps
+Joint PSO iter 820/1000 | best fitness = 4.7336e+04 bps
+Joint PSO iter 830/1000 | best fitness = 4.7339e+04 bps
+Joint PSO iter 840/1000 | best fitness = 4.7342e+04 bps
+Joint PSO iter 850/1000 | best fitness = 4.7379e+04 bps
+Joint PSO iter 860/1000 | best fitness = 4.7400e+04 bps
+Joint PSO iter 870/1000 | best fitness = 4.7406e+04 bps
+Joint PSO iter 880/1000 | best fitness = 4.7413e+04 bps
+Joint PSO iter 890/1000 | best fitness = 4.7416e+04 bps
+Joint PSO iter 900/1000 | best fitness = 4.7420e+04 bps
+Joint PSO iter 910/1000 | best fitness = 4.7422e+04 bps
+Joint PSO iter 920/1000 | best fitness = 4.7424e+04 bps
+Joint PSO iter 930/1000 | best fitness = 4.7424e+04 bps
+Joint PSO iter 940/1000 | best fitness = 4.7426e+04 bps
+Joint PSO iter 950/1000 | best fitness = 4.7427e+04 bps
+Joint PSO iter 960/1000 | best fitness = 4.7428e+04 bps
+Joint PSO iter 970/1000 | best fitness = 4.7430e+04 bps
+Joint PSO iter 980/1000 | best fitness = 4.7432e+04 bps
+Joint PSO iter 990/1000 | best fitness = 4.7433e+04 bps
+Joint PSO iter 1000/1000 | best fitness = 4.7434e+04 bps
+
+FULL JOINT+BS PSO
+Full Joint+BS PSO iter   1/1000 | best fitness = 3.5794e+04 bps
+Full Joint+BS PSO iter  10/1000 | best fitness = 5.2530e+04 bps
+Full Joint+BS PSO iter  20/1000 | best fitness = 7.7709e+04 bps
+Full Joint+BS PSO iter  30/1000 | best fitness = 8.6349e+04 bps
+Full Joint+BS PSO iter  40/1000 | best fitness = 9.9339e+04 bps
+Full Joint+BS PSO iter  50/1000 | best fitness = 1.1129e+05 bps
+Full Joint+BS PSO iter  60/1000 | best fitness = 1.1817e+05 bps
+Full Joint+BS PSO iter  70/1000 | best fitness = 1.2573e+05 bps
+Full Joint+BS PSO iter  80/1000 | best fitness = 1.3843e+05 bps
+Full Joint+BS PSO iter  90/1000 | best fitness = 1.4238e+05 bps
+Full Joint+BS PSO iter 100/1000 | best fitness = 1.4633e+05 bps
+Full Joint+BS PSO iter 110/1000 | best fitness = 1.4963e+05 bps
+Full Joint+BS PSO iter 120/1000 | best fitness = 1.5483e+05 bps
+Full Joint+BS PSO iter 130/1000 | best fitness = 1.6070e+05 bps
+Full Joint+BS PSO iter 140/1000 | best fitness = 1.6549e+05 bps
+Full Joint+BS PSO iter 150/1000 | best fitness = 1.6874e+05 bps
+Full Joint+BS PSO iter 160/1000 | best fitness = 1.7027e+05 bps
+Full Joint+BS PSO iter 170/1000 | best fitness = 1.7231e+05 bps
+Full Joint+BS PSO iter 180/1000 | best fitness = 1.7307e+05 bps
+Full Joint+BS PSO iter 190/1000 | best fitness = 1.7523e+05 bps
+Full Joint+BS PSO iter 200/1000 | best fitness = 1.7651e+05 bps
+Full Joint+BS PSO iter 210/1000 | best fitness = 1.7742e+05 bps
+Full Joint+BS PSO iter 220/1000 | best fitness = 1.7813e+05 bps
+Full Joint+BS PSO iter 230/1000 | best fitness = 1.7904e+05 bps
+Full Joint+BS PSO iter 240/1000 | best fitness = 1.7996e+05 bps
+Full Joint+BS PSO iter 250/1000 | best fitness = 1.8092e+05 bps
+Full Joint+BS PSO iter 260/1000 | best fitness = 1.8201e+05 bps
+Full Joint+BS PSO iter 270/1000 | best fitness = 1.8266e+05 bps
+Full Joint+BS PSO iter 280/1000 | best fitness = 1.8361e+05 bps
+Full Joint+BS PSO iter 290/1000 | best fitness = 1.8489e+05 bps
+Full Joint+BS PSO iter 300/1000 | best fitness = 1.8650e+05 bps
+Full Joint+BS PSO iter 310/1000 | best fitness = 1.8792e+05 bps
+Full Joint+BS PSO iter 320/1000 | best fitness = 1.8973e+05 bps
+Full Joint+BS PSO iter 330/1000 | best fitness = 1.9055e+05 bps
+Full Joint+BS PSO iter 340/1000 | best fitness = 1.9284e+05 bps
+Full Joint+BS PSO iter 350/1000 | best fitness = 1.9478e+05 bps
+Full Joint+BS PSO iter 360/1000 | best fitness = 1.9668e+05 bps
+Full Joint+BS PSO iter 370/1000 | best fitness = 1.9726e+05 bps
+Full Joint+BS PSO iter 380/1000 | best fitness = 1.9945e+05 bps
+Full Joint+BS PSO iter 390/1000 | best fitness = 2.0023e+05 bps
+Full Joint+BS PSO iter 400/1000 | best fitness = 2.0095e+05 bps
+Full Joint+BS PSO iter 410/1000 | best fitness = 2.0142e+05 bps
+Full Joint+BS PSO iter 420/1000 | best fitness = 2.0173e+05 bps
+Full Joint+BS PSO iter 430/1000 | best fitness = 2.0177e+05 bps
+Full Joint+BS PSO iter 440/1000 | best fitness = 2.0223e+05 bps
+Full Joint+BS PSO iter 450/1000 | best fitness = 2.0263e+05 bps
+Full Joint+BS PSO iter 460/1000 | best fitness = 2.0302e+05 bps
+Full Joint+BS PSO iter 470/1000 | best fitness = 2.0314e+05 bps
+Full Joint+BS PSO iter 480/1000 | best fitness = 2.0352e+05 bps
+Full Joint+BS PSO iter 490/1000 | best fitness = 2.0384e+05 bps
+Full Joint+BS PSO iter 500/1000 | best fitness = 2.0417e+05 bps
+Full Joint+BS PSO iter 510/1000 | best fitness = 2.0435e+05 bps
+Full Joint+BS PSO iter 520/1000 | best fitness = 2.0445e+05 bps
+Full Joint+BS PSO iter 530/1000 | best fitness = 2.0485e+05 bps
+Full Joint+BS PSO iter 540/1000 | best fitness = 2.0535e+05 bps
+Full Joint+BS PSO iter 550/1000 | best fitness = 2.0545e+05 bps
+Full Joint+BS PSO iter 560/1000 | best fitness = 2.0576e+05 bps
+Full Joint+BS PSO iter 570/1000 | best fitness = 2.0595e+05 bps
+Full Joint+BS PSO iter 580/1000 | best fitness = 2.0605e+05 bps
+Full Joint+BS PSO iter 590/1000 | best fitness = 2.0615e+05 bps
+Full Joint+BS PSO iter 600/1000 | best fitness = 2.0625e+05 bps
+Full Joint+BS PSO iter 610/1000 | best fitness = 2.0630e+05 bps
+Full Joint+BS PSO iter 620/1000 | best fitness = 2.0635e+05 bps
+Full Joint+BS PSO iter 630/1000 | best fitness = 2.0648e+05 bps
+Full Joint+BS PSO iter 640/1000 | best fitness = 2.0658e+05 bps
+Full Joint+BS PSO iter 650/1000 | best fitness = 2.0670e+05 bps
+Full Joint+BS PSO iter 660/1000 | best fitness = 2.0687e+05 bps
+Full Joint+BS PSO iter 670/1000 | best fitness = 2.0707e+05 bps
+Full Joint+BS PSO iter 680/1000 | best fitness = 2.0713e+05 bps
+Full Joint+BS PSO iter 690/1000 | best fitness = 2.0715e+05 bps
+Full Joint+BS PSO iter 700/1000 | best fitness = 2.0717e+05 bps
+Full Joint+BS PSO iter 710/1000 | best fitness = 2.0720e+05 bps
+Full Joint+BS PSO iter 720/1000 | best fitness = 2.0724e+05 bps
+Full Joint+BS PSO iter 730/1000 | best fitness = 2.0726e+05 bps
+Full Joint+BS PSO iter 740/1000 | best fitness = 2.0728e+05 bps
+Full Joint+BS PSO iter 750/1000 | best fitness = 2.0730e+05 bps
+Full Joint+BS PSO iter 760/1000 | best fitness = 2.0732e+05 bps
+Full Joint+BS PSO iter 770/1000 | best fitness = 2.0732e+05 bps
+Full Joint+BS PSO iter 780/1000 | best fitness = 2.0736e+05 bps
+Full Joint+BS PSO iter 790/1000 | best fitness = 2.0738e+05 bps
+Full Joint+BS PSO iter 800/1000 | best fitness = 2.0741e+05 bps
+Full Joint+BS PSO iter 810/1000 | best fitness = 2.0744e+05 bps
+Full Joint+BS PSO iter 820/1000 | best fitness = 2.0745e+05 bps
+Full Joint+BS PSO iter 830/1000 | best fitness = 2.0748e+05 bps
+Full Joint+BS PSO iter 840/1000 | best fitness = 2.0752e+05 bps
+Full Joint+BS PSO iter 850/1000 | best fitness = 2.0755e+05 bps
+Full Joint+BS PSO iter 860/1000 | best fitness = 2.0760e+05 bps
+Full Joint+BS PSO iter 870/1000 | best fitness = 2.0762e+05 bps
+Full Joint+BS PSO iter 880/1000 | best fitness = 2.0764e+05 bps
+Full Joint+BS PSO iter 890/1000 | best fitness = 2.0765e+05 bps
+Full Joint+BS PSO iter 900/1000 | best fitness = 2.0766e+05 bps
+Full Joint+BS PSO iter 910/1000 | best fitness = 2.0767e+05 bps
+Full Joint+BS PSO iter 920/1000 | best fitness = 2.0775e+05 bps
+Full Joint+BS PSO iter 930/1000 | best fitness = 2.0776e+05 bps
+Full Joint+BS PSO iter 940/1000 | best fitness = 2.0778e+05 bps
+Full Joint+BS PSO iter 950/1000 | best fitness = 2.0780e+05 bps
+Full Joint+BS PSO iter 960/1000 | best fitness = 2.0781e+05 bps
+Full Joint+BS PSO iter 970/1000 | best fitness = 2.0782e+05 bps
+Full Joint+BS PSO iter 980/1000 | best fitness = 2.0785e+05 bps
+Full Joint+BS PSO iter 990/1000 | best fitness = 2.0788e+05 bps
+Full Joint+BS PSO iter 1000/1000 | best fitness = 2.0792e+05 bps
+
+Alpha polishing (V9) started | initial fitness = 2.079153e+05
+Step  4 polished | min 3.6365e+05 -> 3.7809e+05 | gapRel 0.2451 -> 0.0736
+Step 11 polished | min 2.6468e+05 -> 2.6468e+05 | gapRel 0.0073 -> 0.0073
+Step 19 polished | min 3.5522e+05 -> 3.5522e+05 | gapRel 0.1184 -> 0.1184
+
+Tau polishing (V9) started | initial fitness = 2.079684e+05
+Tau polishing finished | final fitness = 2.079684e+05 | gain = 0.000000e+00
+
+FULL JOINT+BS IPSO (Improved PSO)
+Full Joint+BS IPSO iter   1/1000 | best fitness = 3.5794e+04 bps
+Full Joint+BS IPSO iter  10/1000 | best fitness = 5.3227e+04 bps
+Full Joint+BS IPSO iter  20/1000 | best fitness = 5.3533e+04 bps
+Full Joint+BS IPSO iter  30/1000 | best fitness = 5.4703e+04 bps
+Full Joint+BS IPSO iter  40/1000 | best fitness = 5.9018e+04 bps
+Full Joint+BS IPSO iter  50/1000 | best fitness = 6.6096e+04 bps
+Full Joint+BS IPSO iter  60/1000 | best fitness = 6.7184e+04 bps
+Full Joint+BS IPSO iter  70/1000 | best fitness = 7.1060e+04 bps
+Full Joint+BS IPSO iter  80/1000 | best fitness = 8.0335e+04 bps
+Full Joint+BS IPSO iter  90/1000 | best fitness = 8.5843e+04 bps
+Full Joint+BS IPSO iter 100/1000 | best fitness = 9.2621e+04 bps
+Full Joint+BS IPSO iter 110/1000 | best fitness = 1.0059e+05 bps
+Full Joint+BS IPSO iter 120/1000 | best fitness = 1.0953e+05 bps
+Full Joint+BS IPSO iter 130/1000 | best fitness = 1.1542e+05 bps
+Full Joint+BS IPSO iter 140/1000 | best fitness = 1.3077e+05 bps
+Full Joint+BS IPSO iter 150/1000 | best fitness = 1.3489e+05 bps
+Full Joint+BS IPSO iter 160/1000 | best fitness = 1.4463e+05 bps
+Full Joint+BS IPSO iter 170/1000 | best fitness = 1.5150e+05 bps
+Full Joint+BS IPSO iter 180/1000 | best fitness = 1.5552e+05 bps
+Full Joint+BS IPSO iter 190/1000 | best fitness = 1.6016e+05 bps
+Full Joint+BS IPSO iter 200/1000 | best fitness = 1.6467e+05 bps
+Full Joint+BS IPSO iter 210/1000 | best fitness = 1.6594e+05 bps
+Full Joint+BS IPSO iter 220/1000 | best fitness = 1.6726e+05 bps
+Full Joint+BS IPSO iter 230/1000 | best fitness = 1.6825e+05 bps
+Full Joint+BS IPSO iter 240/1000 | best fitness = 1.6901e+05 bps
+Full Joint+BS IPSO iter 250/1000 | best fitness = 1.6974e+05 bps
+Full Joint+BS IPSO iter 260/1000 | best fitness = 1.7094e+05 bps
+Full Joint+BS IPSO iter 270/1000 | best fitness = 1.7194e+05 bps
+Full Joint+BS IPSO iter 280/1000 | best fitness = 1.7369e+05 bps
+Full Joint+BS IPSO iter 290/1000 | best fitness = 1.7467e+05 bps
+Full Joint+BS IPSO iter 300/1000 | best fitness = 1.9501e+05 bps
+Full Joint+BS IPSO iter 310/1000 | best fitness = 2.0006e+05 bps
+Full Joint+BS IPSO iter 320/1000 | best fitness = 2.0125e+05 bps
+Full Joint+BS IPSO iter 330/1000 | best fitness = 2.0221e+05 bps
+Full Joint+BS IPSO iter 340/1000 | best fitness = 2.0274e+05 bps
+Full Joint+BS IPSO iter 350/1000 | best fitness = 2.0341e+05 bps
+Full Joint+BS IPSO iter 360/1000 | best fitness = 2.0381e+05 bps
+Full Joint+BS IPSO iter 370/1000 | best fitness = 2.0427e+05 bps
+Full Joint+BS IPSO iter 380/1000 | best fitness = 2.0445e+05 bps
+Full Joint+BS IPSO iter 390/1000 | best fitness = 2.0493e+05 bps
+Full Joint+BS IPSO iter 400/1000 | best fitness = 2.0521e+05 bps
+Full Joint+BS IPSO iter 410/1000 | best fitness = 2.0544e+05 bps
+Full Joint+BS IPSO iter 420/1000 | best fitness = 2.0570e+05 bps
+Full Joint+BS IPSO iter 430/1000 | best fitness = 2.0588e+05 bps
+Full Joint+BS IPSO iter 440/1000 | best fitness = 2.0606e+05 bps
+Full Joint+BS IPSO iter 450/1000 | best fitness = 2.0631e+05 bps
+Full Joint+BS IPSO iter 460/1000 | best fitness = 2.0655e+05 bps
+Full Joint+BS IPSO iter 470/1000 | best fitness = 2.0706e+05 bps
+Full Joint+BS IPSO iter 480/1000 | best fitness = 2.0726e+05 bps
+Full Joint+BS IPSO iter 490/1000 | best fitness = 2.0740e+05 bps
+Full Joint+BS IPSO iter 500/1000 | best fitness = 2.0757e+05 bps
+Full Joint+BS IPSO iter 510/1000 | best fitness = 2.0768e+05 bps
+Full Joint+BS IPSO iter 520/1000 | best fitness = 2.0781e+05 bps
+Full Joint+BS IPSO iter 530/1000 | best fitness = 2.0811e+05 bps
+Full Joint+BS IPSO iter 540/1000 | best fitness = 2.0835e+05 bps
+Full Joint+BS IPSO iter 550/1000 | best fitness = 2.0842e+05 bps
+Full Joint+BS IPSO iter 560/1000 | best fitness = 2.0845e+05 bps
+Full Joint+BS IPSO iter 570/1000 | best fitness = 2.0847e+05 bps
+Full Joint+BS IPSO iter 580/1000 | best fitness = 2.0876e+05 bps
+Full Joint+BS IPSO iter 590/1000 | best fitness = 2.0881e+05 bps
+Full Joint+BS IPSO iter 600/1000 | best fitness = 2.0888e+05 bps
+Full Joint+BS IPSO iter 610/1000 | best fitness = 2.0893e+05 bps
+Full Joint+BS IPSO iter 620/1000 | best fitness = 2.0932e+05 bps
+Full Joint+BS IPSO iter 630/1000 | best fitness = 2.0934e+05 bps
+Full Joint+BS IPSO iter 640/1000 | best fitness = 2.0935e+05 bps
+Full Joint+BS IPSO iter 650/1000 | best fitness = 2.0941e+05 bps
+Full Joint+BS IPSO iter 660/1000 | best fitness = 2.0942e+05 bps
+Full Joint+BS IPSO iter 670/1000 | best fitness = 2.0943e+05 bps
+Full Joint+BS IPSO iter 680/1000 | best fitness = 2.0945e+05 bps
+Full Joint+BS IPSO iter 690/1000 | best fitness = 2.0946e+05 bps
+Full Joint+BS IPSO iter 700/1000 | best fitness = 2.0953e+05 bps
+Full Joint+BS IPSO iter 710/1000 | best fitness = 2.0955e+05 bps
+Full Joint+BS IPSO iter 720/1000 | best fitness = 2.0962e+05 bps
+Full Joint+BS IPSO iter 730/1000 | best fitness = 2.0967e+05 bps
+Full Joint+BS IPSO iter 740/1000 | best fitness = 2.0967e+05 bps
+Full Joint+BS IPSO iter 750/1000 | best fitness = 2.0972e+05 bps
+Full Joint+BS IPSO iter 760/1000 | best fitness = 2.0973e+05 bps
+Full Joint+BS IPSO iter 770/1000 | best fitness = 2.0986e+05 bps
+Full Joint+BS IPSO iter 780/1000 | best fitness = 2.0986e+05 bps
+Full Joint+BS IPSO iter 790/1000 | best fitness = 2.0987e+05 bps
+Full Joint+BS IPSO iter 800/1000 | best fitness = 2.0987e+05 bps
+Full Joint+BS IPSO iter 810/1000 | best fitness = 2.0987e+05 bps
+Full Joint+BS IPSO iter 820/1000 | best fitness = 2.0990e+05 bps
+Full Joint+BS IPSO iter 830/1000 | best fitness = 2.0990e+05 bps
+Full Joint+BS IPSO iter 840/1000 | best fitness = 2.0990e+05 bps
+Full Joint+BS IPSO iter 850/1000 | best fitness = 2.0990e+05 bps
+Full Joint+BS IPSO iter 860/1000 | best fitness = 2.0990e+05 bps
+Full Joint+BS IPSO iter 870/1000 | best fitness = 2.0990e+05 bps
+Full Joint+BS IPSO iter 880/1000 | best fitness = 2.0991e+05 bps
+Full Joint+BS IPSO iter 890/1000 | best fitness = 2.0991e+05 bps
+Full Joint+BS IPSO iter 900/1000 | best fitness = 2.0991e+05 bps
+Full Joint+BS IPSO iter 910/1000 | best fitness = 2.0992e+05 bps
+Full Joint+BS IPSO iter 920/1000 | best fitness = 2.0992e+05 bps
+Full Joint+BS IPSO iter 930/1000 | best fitness = 2.0992e+05 bps
+Full Joint+BS IPSO iter 940/1000 | best fitness = 2.0992e+05 bps
+Full Joint+BS IPSO iter 950/1000 | best fitness = 2.0992e+05 bps
+Full Joint+BS IPSO iter 960/1000 | best fitness = 2.0992e+05 bps
+Full Joint+BS IPSO iter 970/1000 | best fitness = 2.0992e+05 bps
+Full Joint+BS IPSO iter 980/1000 | best fitness = 2.0992e+05 bps
+Full Joint+BS IPSO iter 990/1000 | best fitness = 2.0992e+05 bps
+Full Joint+BS IPSO iter 1000/1000 | best fitness = 2.0992e+05 bps
+
+Alpha polishing (V9) started | initial fitness = 2.099233e+05
+
+Tau polishing (V9) started | initial fitness = 2.099233e+05
+Tau polishing finished | final fitness = 2.099233e+05 | gain = 0.000000e+00
+
+FINAL RESULT
+V8 settings: noUsers = 5, noBS = 3, lambdaMean = 0.0500, lambdaFair = 0.1000, useFixedSeed = 1
+
+Baseline straight trajectory
+Baseline fitness          = 4.731268419034e+03
+Baseline global minRate   = 2.579388411403e+03
+Baseline mean minRate     = 2.680592640642e+04
+Baseline mean pt          = 2.3296e-07 W, -36.3273 dBm
+
+Joint PSO-SWIPT without BS optimization (V9)
+Joint fitness             = 4.743414265767e+04
+Joint minInternal         = 4.287536709540e+04
+Joint meanInternal        = 9.265937487725e+04
+Joint global minRate      = 6.940527446922e+02
+Joint mean pt             = 3.3928e-06 W, -24.6945 dBm
+Joint mean tau (DTS)      = 0.1685 (min: 0.0109, max: 0.3077)
+Joint penalty             = 0.0000e+00
+Joint feasible            = 1
+
+Full Joint PSO-SWIPT with BS optimization (V9)
+Full fitness              = 2.079683664240e+05
+Full minFit               = 1.908981927363e+05
+Full meanFit              = 3.417767631162e+05
+Full global minRate       = 2.799901140305e+02
+Full mean pt              = 8.9407e-06 W, -20.4863 dBm
+Full mean tau (DTS)       = 0.3091 (min: 0.0156, max: 0.5304)
+Full penalty              = 0.0000e+00
+Full feasible             = 1
+Full roughNorm            = 21.1101
+
+Full Joint IPSO-SWIPT with BS optimization (V9)
+IPSO fitness              = 2.099233346145e+05
+IPSO minFit               = 1.914970334844e+05
+IPSO meanFit              = 3.685266939347e+05
+IPSO global minRate       = 3.144623638297e+02
+IPSO mean pt              = 9.7330e-06 W, -20.1175 dBm
+IPSO mean tau (DTS)       = 0.3166 (min: 0.0157, max: 0.4990)
+IPSO penalty              = 0.0000e+00
+
+Improvement
+Full - Baseline global minRate gain = -2.299398297373e+03
+Full - Joint fitness gain           = 1.605342237663e+05
+Full - Joint minInternal gain       = 1.480228256409e+05
+Full - Joint meanInternal gain      = 2.491173882390e+05
+
+Initial BS positions [x; y; z]:
+   300     0   300
+   300   150     0
+    20    30    25
+
+Optimized BS positions [x; y; z]:
+  250.0000   50.0000  250.0000
+  255.1423  200.0000   44.9999
+   20.0000   30.0000   25.0000
+
+BS movement distance from initial:
+   67.1730   70.7107   67.2680
+
+
+=== INTERNAL OBJECTIVE CHECK ===
+Joint no-BS | min 4.2875e+04 | mean 9.2659e+04 | rawObj 4.7508e+04 | fitness 4.7434e+04 | meanPt 3.3928e-06
+Full PSO    | min 1.9090e+05 | mean 3.4178e+05 | rawObj 2.0799e+05 | fitness 2.0797e+05 | meanPt 8.9407e-06
+Full IPSO   | min 1.9150e+05 | mean 3.6853e+05 | rawObj 2.0992e+05 | fitness 2.0992e+05 | meanPt 9.7330e-06
+
+=== FAIRNESS CHECK ON INTERNAL STEPS ===
+Joint no-BS  | Jain mean 0.991993 | rel gap mean 0.099221 | rel gap max 0.825753
+Full PSO     | Jain mean 0.999454 | rel gap mean 0.037172 | rel gap max 0.192572
+Full IPSO    | Jain mean 0.999999 | rel gap mean 0.001330 | rel gap max 0.007823
+>> 

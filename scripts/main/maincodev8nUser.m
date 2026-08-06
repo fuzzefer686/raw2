@@ -1,11 +1,15 @@
 clc;
-clear variables;
 close all;
 
 %% Khoi tao moi truong
 % Set useFixedSeed = true de lap lai y nguyen mot moi truong/random stream.
-useFixedSeed = true;
-mainSeed = 150459284;
+if ~exist('useFixedSeed', 'var')
+    useFixedSeed = true;
+end
+if ~exist('mainSeed', 'var')
+    mainSeed = 2026;
+end
+
 if useFixedSeed
     rng(mainSeed, 'twister');
 else
@@ -153,8 +157,8 @@ particleBase = [xBase(2:end-1), zBase(2:end-1)];
 %% Joint PSO-SWIPT toan quy dao
 optsJoint = struct();
 
-optsJoint.numParticles = 80;
-optsJoint.maxIter = 450;
+optsJoint.numParticles = 120;
+optsJoint.maxIter = 1000;
 
 optsJoint.w = 0.7;
 optsJoint.c1 = 1.5;

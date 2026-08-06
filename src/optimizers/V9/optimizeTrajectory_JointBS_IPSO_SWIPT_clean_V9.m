@@ -37,9 +37,8 @@ function best = optimizeTrajectory_JointBS_IPSO_SWIPT_clean_V9(sim, opts)
     D_pos = 2 * nInternal;
     D_pow = T * noUsers;
     D_bs  = 2 * noBS;
-    D_tau = T;
 
-    D = D_pos + D_pow + D_bs + D_tau;
+    D = D_pos + D_pow + D_bs;
 
     pMin = getSimField(sim, 'pMin', 1e-3);
     pMax = getSimField(sim, 'pMax', 1.0);
@@ -61,9 +60,8 @@ function best = optimizeTrajectory_JointBS_IPSO_SWIPT_clean_V9(sim, opts)
     xBase = linspace(sim.xStart, sim.xEnd, T);
     zBase = linspace(sim.zStart, sim.zEnd, T);
     alphaBase = ones(T, noUsers) / noUsers;
-    tauBase = 0.5 * ones(1, T);
 
-    baseFullParticle = [xBase(2:end-1), zBase(2:end-1), reshape(alphaBase.', 1, []), sim.xBS, sim.yBS, tauBase];
+    baseFullParticle = [xBase(2:end-1), zBase(2:end-1), reshape(alphaBase.', 1, []), sim.xBS, sim.yBS];
 
     hasSeedFull = isfield(opts, 'seedFullParticle') &&  ~isempty(opts.seedFullParticle) && numel(opts.seedFullParticle) == D;
 
@@ -79,7 +77,6 @@ function best = optimizeTrajectory_JointBS_IPSO_SWIPT_clean_V9(sim, opts)
             particlesPos(i, D_pos+1:D_pos+D_pow) = pMin + rand(1, D_pow) * (pMax - pMin);
             particlesPos(i, D_pos+D_pow+1:D_pos+D_pow+noBS) = sim.xBS_min + rand(1, noBS) .* (sim.xBS_max - sim.xBS_min);
             particlesPos(i, D_pos+D_pow+noBS+1:D_pos+D_pow+D_bs) = sim.yBS_min + rand(1, noBS) .* (sim.yBS_max - sim.yBS_min);
-            particlesPos(i, D_pos+D_pow+D_bs+1:end) = sim.tauMin + rand(1, D_tau) * (sim.tauMax - sim.tauMin);
         end
 
         particlesVel(i, :) = zeros(1, D);
@@ -235,7 +232,7 @@ end
 
 function particle = repairFullParticle(particle, sim, pMin, pMax)
     T = sim.numSteps; nInternal = T - 2; noUsers = sim.noUsers; noBS = sim.noBS;
-    D_pos = 2 * nInternal; D_pow = T * noUsers; D_bs = 2 * noBS; D_tau = T;
+    D_pos = 2 * nInternal; D_pow = T * noUsers; D_bs = 2 * noBS;
 
     posBlock = particle(1:D_pos);
     posBlock = repairPositionBlock(posBlock, sim);
@@ -258,10 +255,7 @@ function particle = repairFullParticle(particle, sim, pMin, pMax)
     yBS = min(max(yBS, sim.yBS_min), sim.yBS_max);
     bsBlock = [xBS, yBS];
 
-    tauBlock = real(particle(D_pos+D_pow+D_bs+1:end));
-    tauBlock = min(max(tauBlock, sim.tauMin), sim.tauMax);
-
-    particle = [posBlock, powBlock, bsBlock, tauBlock];
+    particle = [posBlock, powBlock, bsBlock];
 end
 
 function posBlock = repairPositionBlock(posBlock, sim)

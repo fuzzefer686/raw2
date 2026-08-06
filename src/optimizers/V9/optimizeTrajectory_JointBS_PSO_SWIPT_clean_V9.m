@@ -21,9 +21,8 @@ function best = optimizeTrajectory_JointBS_PSO_SWIPT_clean_V9(sim, opts)
     D_pos = 2 * nInternal;
     D_pow = T * noUsers;
     D_bs  = 2 * noBS;
-    D_tau = T;
 
-    D = D_pos + D_pow + D_bs + D_tau;
+    D = D_pos + D_pow + D_bs;
 
     pMin = getSimField(sim, 'pMin', 1e-3);
     pMax = getSimField(sim, 'pMax', 1.0);
@@ -54,9 +53,8 @@ function best = optimizeTrajectory_JointBS_PSO_SWIPT_clean_V9(sim, opts)
     xBase = linspace(sim.xStart, sim.xEnd, T);
     zBase = linspace(sim.zStart, sim.zEnd, T);
     alphaBase = ones(T, noUsers) / noUsers;
-    tauBase = 0.5 * ones(1, T);
 
-    baseFullParticle = [xBase(2:end-1), zBase(2:end-1), reshape(alphaBase.', 1, []), sim.xBS, sim.yBS, tauBase];
+    baseFullParticle = [xBase(2:end-1), zBase(2:end-1), reshape(alphaBase.', 1, []), sim.xBS, sim.yBS];
 
     hasSeedFull = isfield(opts, 'seedFullParticle') &&  ~isempty(opts.seedFullParticle) && numel(opts.seedFullParticle) == D;
 
@@ -69,21 +67,17 @@ function best = optimizeTrajectory_JointBS_PSO_SWIPT_clean_V9(sim, opts)
         elseif i == 1
             particlesPos(i, :) = baseFullParticle;
         else
-            % Random UAV trajectory
+            % random traj
             particlesPos(i, 1:nInternal) = sim.x_min + rand(1, nInternal) * (sim.x_max - sim.x_min);
-
             particlesPos(i, nInternal+1:2*nInternal) = sim.z_min + rand(1, nInternal) * (sim.z_max - sim.z_min);
 
-            % Random alpha raw power
-            particlesPos(i, D_pos+1:D_pos+D_pow) = pMin + rand(1, D_pow) * (pMax - pMin);
+            % random power
+            particlesPos(i, 2*nInternal + 1:2*nInternal + D_pow) = pMin + rand(1, D_pow) * (pMax - pMin);
 
-            % Random fixed BS positions
-            particlesPos(i, D_pos+D_pow+1:D_pos+D_pow+noBS) = sim.xBS_min + rand(1, noBS) .* (sim.xBS_max - sim.xBS_min);
-
-            particlesPos(i, D_pos+D_pow+noBS+1:D_pos+D_pow+D_bs) = sim.yBS_min + rand(1, noBS) .* (sim.yBS_max - sim.yBS_min);
-
-            % Random tau
-            particlesPos(i, D_pos+D_pow+D_bs+1:end) = sim.tauMin + rand(1, D_tau) * (sim.tauMax - sim.tauMin);
+            % random BS
+            bs_start = 2*nInternal + D_pow + 1;
+            particlesPos(i, bs_start : bs_start + noBS - 1) = sim.xBS_min + rand(1, noBS) .* (sim.xBS_max - sim.xBS_min);
+            particlesPos(i, bs_start + noBS : bs_start + 2*noBS - 1) = sim.yBS_min + rand(1, noBS) .* (sim.yBS_max - sim.yBS_min);
         end
 
         particlesVel(i, :) = zeros(1, D);
@@ -168,7 +162,6 @@ function particle = repairFullParticle(particle, sim, pMin, pMax)
     D_pos = 2 * nInternal;
     D_pow = T * noUsers;
     D_bs  = 2 * noBS;
-    D_tau = T;
 
     %% Repair UAV trajectory
     posBlock = particle(1:D_pos);
@@ -190,7 +183,7 @@ function particle = repairFullParticle(particle, sim, pMin, pMax)
 
     powBlock = reshape(rawP.', 1, []);
 
-    %% Repair BS block
+    %% Repair BS positions
     bsBlock = real(particle(D_pos+D_pow+1:D_pos+D_pow+D_bs));
 
     xBS = bsBlock(1:noBS);
@@ -201,12 +194,8 @@ function particle = repairFullParticle(particle, sim, pMin, pMax)
 
     bsBlock = [xBS, yBS];
 
-    %% Repair tau block
-    tauBlock = real(particle(D_pos+D_pow+D_bs+1:end));
-    tauBlock = min(max(tauBlock, sim.tauMin), sim.tauMax);
-
     %% Rebuild particle
-    particle = [posBlock, powBlock, bsBlock, tauBlock];
+    particle = [posBlock, powBlock, bsBlock];
 end
 
 %  Repair position block

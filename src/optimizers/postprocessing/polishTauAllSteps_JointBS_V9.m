@@ -38,28 +38,27 @@ function bestOut = polishTauAllSteps_JointBS_V9(bestIn, sim, nSamples)
         bestLocalStepMin = curStepMin;
         bestLocalRes = resCur;
 
-        % Grid search + Random local search around current tau
-        tauGrid = linspace(tauMin, tauMax, nSamples);
+        % Fast Golden Section Search for optimal tau at step t
+        % Extract channels and alpha for step t from current best result
+        h_UAV_Users = sqrt(resCur.h2UserTrace(t, :));
+        h_UAV_BS = sqrt(resCur.h2BSTrace(t, :));
+        alpha_user = resCur.alphaTrace(t, :);
 
-        for s = 1:nSamples
-            tauVal = tauGrid(s);
+        [bestTauStep, ~, ~, ~, ~] = optimizeTau_GoldenSearch_V9(h_UAV_Users, h_UAV_BS, alpha_user, sim.cr, tauMin, tauMax);
 
-            pTest = p;
-            pTest(idxTau) = tauVal;
+        pTest = p;
+        pTest(idxTau) = bestTauStep;
 
-            [fitTest, resTest] = evaluateTrajectory_JointBS_SWIPT_clean_V9(pTest, sim);
+        [fitTest, resTest] = evaluateTrajectory_JointBS_SWIPT_clean_V9(pTest, sim);
 
-            testRates = resTest.achRate(t, :);
-            testStepMin = min(testRates);
+        testRates = resTest.achRate(t, :);
+        testStepMin = min(testRates);
 
-            % Priority 1: Increase overall fitness
-            % Priority 2: Increase step min-rate
-            if fitTest > bestLocalFit * (1 + 1e-10) || (abs(fitTest - bestLocalFit) <= 1e-8 && testStepMin > bestLocalStepMin)
-                bestLocalFit = fitTest;
-                bestLocalStepMin = testStepMin;
-                bestLocalP = pTest;
-                bestLocalRes = resTest;
-            end
+        if fitTest > bestLocalFit * (1 + 1e-10) || (abs(fitTest - bestLocalFit) <= 1e-8 && testStepMin > bestLocalStepMin)
+            bestLocalFit = fitTest;
+            bestLocalStepMin = testStepMin;
+            bestLocalP = pTest;
+            bestLocalRes = resTest;
         end
 
         if bestLocalFit > fitCur * (1 + 1e-10)
