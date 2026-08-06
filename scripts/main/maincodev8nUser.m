@@ -177,7 +177,7 @@ alphaPolishSamples = max(500, 250 * noUsers);
 optsFull = struct();
 
 optsFull.numParticles = 400;
-optsFull.maxIter = 3000;
+optsFull.maxIter = 1000;
 
 optsFull.w = 0.7;
 optsFull.c1 = 1.5;
@@ -197,7 +197,7 @@ trajFull = polishAlphaAllSteps_JointBS(trajFullRaw, sim, alphaPolishSamples);
 %% FULL JOINT+BS IPSO OPTIMIZATION 
 optsIPSO = struct();
 optsIPSO.numParticles = 400;
-optsIPSO.maxIter = 3000;
+optsIPSO.maxIter = 1000;
 
 % Các tham số IPSO
 optsIPSO.w_max = 0.9;

@@ -129,7 +129,7 @@ particleBase = [xBase(2:end-1), zBase(2:end-1)];
 optsPSO = struct();
 
 optsPSO.numParticles = 60;
-optsPSO.maxIter = 300;
+optsPSO.maxIter = 500;
 
 optsPSO.w = 0.7;
 optsPSO.c1 = 1.5;
@@ -138,11 +138,28 @@ optsPSO.c2 = 1.5;
 fprintf('\nGLOBAL PSO-SWIPT\n');
 
 trajPSO = optimizeTrajectory_PSO_SWIPT_clean(sim, optsPSO);
+%% Chay FA-SWIPT-FAST toan quy dao (khong Joint)nh
+optsFA.numParticles = 100;
+optsFA.maxIter = 200;
+optsFA.alpha = 0.01;
+% optsFA.alphaDamp = 0.99;
+optsFA.beta0 = 0.8;
+optsFA.gamma = 1.0;
+% optsFA.eliteKeep = 4;
+optsFA.topKAttractors = 6;
+% optsFA.zRandomScale = 0.15;
+% optsFA.zInitScale = 0.40;
+% optsFA.lowAltitudeBias = 0.05;
+% optsFA.greedyAccept = true;
+optsFA.useSmoothRepair = false;
+fprintf('\nGLOBAL FA-SWIPT\n');
+trajFA = optimizeTrajectory_FA_SWIPT_fast(sim, optsFA);
+
 %% Chay Joint PSO-SWIPT toan quy dao
 optsJoint = struct();
 
 optsJoint.numParticles = 80;
-optsJoint.maxIter = 400;
+optsJoint.maxIter = 600;
 
 optsJoint.w = 0.7;
 optsJoint.c1 = 1.5;
@@ -160,6 +177,15 @@ achRate_PSO = trajPSO.achRate;
 minRate_PSO = trajPSO.stepMin;
 EH_PSO = trajPSO.EH;
 pt_PSO = trajPSO.pt;
+%% Lay ket qua FA
+up_xUAV_FA = trajFA.xTraj;
+up_yUAV_FA = trajFA.yTraj;
+up_zUAV_FA = trajFA.zTraj;
+
+achRate_FA = trajFA.achRate;
+minRate_FA = trajFA.stepMin;
+EH_FA = trajFA.EH;
+pt_FA = trajFA.pt;
 %% Lay ket qua Joint
 up_xUAV_Joint = trajJoint.xTraj;
 up_yUAV_Joint = trajJoint.yTraj;
@@ -226,9 +252,20 @@ fprintf('PSO mean minRate       = %.4e bps\n', mean(minRate_PSO));
 fprintf('PSO mean pt            = %.4e W\n', mean(pt_PSO));
 fprintf('PSO mean pt            = %.4f dBm\n', 10*log10(mean(pt_PSO)/1e-3));
 
+fprintf('\n========== FA-SWIPT-FAST GLOBAL TRAJECTORY ==========\n');
+fprintf('Feasible FA            = %d\n', trajFA.isFeasible);
+fprintf('FA penalty             = %.4e\n', trajFA.penalty);
+fprintf('FA best fitness        = %.4e bps\n', trajFA.bestFitness);
+fprintf('FA global minRate      = %.4e bps\n', min(minRate_FA));
+fprintf('FA mean minRate        = %.4e bps\n', mean(minRate_FA));
+fprintf('FA mean pt             = %.4e W\n', mean(pt_FA));
+fprintf('FA mean pt             = %.4f dBm\n', 10*log10(mean(pt_FA)/1e-3));
+
 fprintf('\n========== IMPROVEMENT ==========\n');
 fprintf('Global minRate gain    = %.4e bps\n', min(minRate_PSO) - min(resBase.stepMin));
 fprintf('Mean minRate gain      = %.4e bps\n', mean(minRate_PSO) - mean(resBase.stepMin));
+fprintf('Global minRate gain FA = %.4e bps\n', min(minRate_FA) - min(resBase.stepMin));
+fprintf('Mean minRate gain FA   = %.4e bps\n', mean(minRate_FA) - mean(resBase.stepMin));
 
 disp('User positions [xUser; yUser; zUser]:');
 disp([xUser; yUser; zUser]);
@@ -260,6 +297,10 @@ fprintf('Mean minRate gain Joint-PSO   = %.4e bps\n', ...
     mean(minRate_Joint) - mean(minRate_PSO));
 fprintf('Best fitness gain Joint-PSO   = %.4e bps\n', ...
     trajJoint.bestFitness - trajPSO.bestFitness);
+fprintf('Global minRate gain FA-PSO    = %.4e bps\n', ...
+    min(minRate_FA) - min(minRate_PSO));
+fprintf('Mean minRate gain FA-PSO      = %.4e bps\n', ...
+    mean(minRate_FA) - mean(minRate_PSO));
 
 disp('First 5 rows of Joint achievable rate:');
 disp(achRate_Joint(1:min(5,numSteps), :));
@@ -372,74 +413,148 @@ title('Step 2 - PSO convergence history');
 
 
 %% Trajectory baseline vs PSO vs Joint
+%% Trajectory baseline vs PSO vs FA vs Joint
 figure;
-plot3(xUser, yUser, zUser, 'k*', 'LineWidth', 2, 'MarkerSize', 8); hold on;
+hold on;
+
+% Plot users, BS, BS height lines, 3 optimized trajectories, start/end.
+% Use explicit handles so the legend is correct even when noUsers/noBS > 1.
+
+hGU = plot3(xUser, yUser, zUser, 'k*', ...
+    'LineWidth', 2, 'MarkerSize', 8, ...
+    'DisplayName', 'Ground Users');
+
 for u = 1:noUsers
-    text(xUser(u)+3, yUser(u)+3, zUser(u)+3, ['GU', num2str(u)]);
+    text(xUser(u)+3, yUser(u)+3, zUser(u)+3, ['GU', num2str(u)], ...
+        'HandleVisibility', 'off');
 end
 
-plot3(xBS, yBS, zBS, 'k^', 'LineWidth', 2, 'MarkerSize', 8);
+hBS = plot3(xBS, yBS, zBS, 'k^', ...
+    'LineWidth', 2, 'MarkerSize', 8, ...
+    'DisplayName', 'Base Stations');
+
+hBSHeight = gobjects(1,1);
+
 for b = 1:noBS
-    plot3([xBS(b) xBS(b)], [yBS(b) yBS(b)], [0 zBS(b)], 'k-', 'LineWidth', 1);
-    text(xBS(b)+3, yBS(b)+3, zBS(b)+3, ['BS', num2str(b)]);
+    if b == 1
+        hBSHeight = plot3([xBS(b) xBS(b)], ...
+                          [yBS(b) yBS(b)], ...
+                          [0 zBS(b)], ...
+                          'k-', ...
+                          'LineWidth', 1, ...
+                          'DisplayName', 'BS height');
+    else
+        plot3([xBS(b) xBS(b)], ...
+              [yBS(b) yBS(b)], ...
+              [0 zBS(b)], ...
+              'k-', ...
+              'LineWidth', 1, ...
+              'HandleVisibility', 'off');
+    end
+
+    text(xBS(b)+3, yBS(b)+3, zBS(b)+3, ['BS', num2str(b)], ...
+        'HandleVisibility', 'off');
 end
 
-plot3(resBase.xTraj, resBase.yTraj, resBase.zTraj, 'b--o', ...
-    'LineWidth', 1.2, 'MarkerSize', 4);
+hBase = plot3(resBase.xTraj, resBase.yTraj, resBase.zTraj, ...
+    'b--o', ...
+    'LineWidth', 1.2, 'MarkerSize', 4, ...
+    'DisplayName', 'Straight baseline');
 
-plot3(up_xUAV_PSO, up_yUAV_PSO, up_zUAV_PSO, 'r-o', ...
-    'LineWidth', 1.5, 'MarkerSize', 5);
+hPSO = plot3(up_xUAV_PSO, up_yUAV_PSO, up_zUAV_PSO, ...
+    'r-o', ...
+    'LineWidth', 1.5, 'MarkerSize', 5, ...
+    'DisplayName', 'PSO-SWIPT');
 
-plot3(up_xUAV_Joint, up_yUAV_Joint, up_zUAV_Joint, 'm-o', ...
-    'LineWidth', 1.7, 'MarkerSize', 5);
+hFA = plot3(up_xUAV_FA, up_yUAV_FA, up_zUAV_FA, ...
+    'c-o', ...
+    'LineWidth', 1.5, 'MarkerSize', 5, ...
+    'DisplayName', 'FA-SWIPT-FAST');
 
-plot3(xUAV_S, yUAV_S, zUAV_S, 'go', 'LineWidth', 2, 'MarkerSize', 9);
-plot3(xUAV_E, yUAV_E, zUAV_E, 'ro', 'LineWidth', 2, 'MarkerSize', 9);
+hJoint = plot3(up_xUAV_Joint, up_yUAV_Joint, up_zUAV_Joint, ...
+    'm-o', ...
+    'LineWidth', 1.7, 'MarkerSize', 5, ...
+    'DisplayName', 'Joint PSO-SWIPT');
+
+hStart = plot3(xUAV_S, yUAV_S, zUAV_S, ...
+    'go', ...
+    'LineWidth', 2, 'MarkerSize', 9, ...
+    'DisplayName', 'UAV Start');
+
+hEnd = plot3(xUAV_E, yUAV_E, zUAV_E, ...
+    'ro', ...
+    'LineWidth', 2, 'MarkerSize', 9, ...
+    'DisplayName', 'UAV End');
 
 grid on;
 xlabel('x / Width (m)');
 ylabel('y / Length (m)');
 zlabel('z / Height (m)');
-title('Step 3 - Trajectory: baseline vs PSO-SWIPT vs Joint PSO-SWIPT');
 
-legend('Ground Users', 'Base Stations', 'BS height', ...
-       'Straight baseline', 'PSO-SWIPT', 'Joint PSO-SWIPT', ...
-       'UAV Start', 'UAV End', 'Location', 'best');
+title('Step 3 - Trajectory: baseline vs PSO-SWIPT vs FA-SWIPT-FAST vs Joint PSO-SWIPT');
+
+legend([hGU, hBS, hBSHeight, hBase, hPSO, hFA, hJoint, hStart, hEnd], ...
+    {'Ground Users', ...
+     'Base Stations', ...
+     'BS height', ...
+     'Straight baseline', ...
+     'PSO-SWIPT', ...
+     'FA-SWIPT-FAST', ...
+     'Joint PSO-SWIPT', ...
+     'UAV Start', ...
+     'UAV End'}, ...
+    'Location', 'best');
 
 xlim([0 enWidth]);
 ylim([0 enLength]);
 zlim([0 enHeight]);
-
+view(3);
 %% MinRate comparison
 figure;
 plot(1:numSteps, resBase.stepMin, 'b--o', 'LineWidth', 1.3, 'MarkerSize', 5); hold on;
 plot(1:numSteps, minRate_PSO, 'r-o', 'LineWidth', 1.5, 'MarkerSize', 5);
+plot(1:numSteps, minRate_FA, 'c-o', 'LineWidth', 1.5, 'MarkerSize', 5);
 plot(1:numSteps, minRate_Joint, 'm-o', 'LineWidth', 1.7, 'MarkerSize', 5);
 
 grid on;
 xlabel('Mission step');
 ylabel('Minimum achievable rate among users (bps)');
-title('Step 3 - MinRate: baseline vs PSO-SWIPT vs Joint PSO-SWIPT');
-legend('Straight baseline', 'PSO-SWIPT', 'Joint PSO-SWIPT', 'Location', 'best');
+title('Step 3 - MinRate: baseline vs PSO-SWIPT vs FA-SWIPT-FAST vs Joint PSO-SWIPT');
+legend('Sxtraight baseline', 'PSO-SWIPT', 'FA-SWIPT-FAST', 'Joint PSO-SWIPT', 'Location', 'best');
 
 %% Per-user rate PSO vs Joint
-plotUserRateComparison6(1:numSteps, achRate_PSO, achRate_Joint);
+if exist('plotUserRateComparison6', 'file') == 2
+    plotUserRateComparison6(1:numSteps, achRate_PSO, achRate_Joint);
+else
+    warning('plotUserRateComparison6 not found. Using inline comparison plot.');
+    figure;
+    for u = 1:noUsers
+        plot(1:numSteps, achRate_PSO(:,u), '--', 'LineWidth', 1.2); hold on;
+        plot(1:numSteps, achRate_Joint(:,u), '-', 'LineWidth', 1.5);
+    end
+    grid on;
+    xlabel('Mission step');
+    ylabel('Achievable rate (bps)');
+    title('Per-user achievable rate: PSO-SWIPT vs Joint PSO-SWIPT');
+end
 
 %% UAV transmit power comparison
 ptBase_dBm  = 10 * log10(resBase.pt / 1e-3);
 ptPSO_dBm   = 10 * log10(pt_PSO / 1e-3);
+ptFA_dBm    = 10 * log10(pt_FA / 1e-3);
 ptJoint_dBm = 10 * log10(pt_Joint / 1e-3);
 
 figure;
 plot(1:numSteps, ptBase_dBm, 'b--o', 'LineWidth', 1.3, 'MarkerSize', 5); hold on;
 plot(1:numSteps, ptPSO_dBm, 'r-o', 'LineWidth', 1.5, 'MarkerSize', 5);
+plot(1:numSteps, ptFA_dBm, 'c-o', 'LineWidth', 1.5, 'MarkerSize', 5);
 plot(1:numSteps, ptJoint_dBm, 'm-o', 'LineWidth', 1.7, 'MarkerSize', 5);
 
 grid on;
 xlabel('Mission step');
 ylabel('UAV transmit power from harvested energy (dBm)');
-title('Step 3 - UAV transmit power: baseline vs PSO vs Joint');
-legend('Straight baseline', 'PSO-SWIPT', 'Joint PSO-SWIPT', 'Location', 'best');
+title('Step 3 - UAV transmit power: baseline vs PSO vs FA vs Joint');
+legend('Straight baseline', 'PSO-SWIPT', 'FA-SWIPT-FAST', 'Joint PSO-SWIPT', 'Location', 'best');
 
 %% Joint alpha by original user index
 figure;
@@ -458,14 +573,17 @@ figure;
 plot(0:optsPSO.maxIter, trajPSO.bestHistory, 'r-o', ...
     'LineWidth', 1.3, 'MarkerSize', 4); hold on;
 
+plot(0:optsFA.maxIter, trajFA.bestHistory, 'c-o', ...
+    'LineWidth', 1.3, 'MarkerSize', 4);
+
 plot(0:optsJoint.maxIter, trajJoint.bestHistory, 'm-o', ...
     'LineWidth', 1.3, 'MarkerSize', 4);
 
 grid on;
 xlabel('PSO iteration');
 ylabel('Best fitness (bps)');
-title('Step 3 - Convergence: PSO-SWIPT vs Joint PSO-SWIPT');
-legend('PSO-SWIPT', 'Joint PSO-SWIPT', 'Location', 'best');
+title('Step 3 - Convergence: PSO-SWIPT vs FA-SWIPT-FAST vs Joint PSO-SWIPT');
+legend('PSO-SWIPT', 'FA-SWIPT-FAST', 'Joint PSO-SWIPT', 'Location', 'best');
 
 
 
